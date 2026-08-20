@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* IR Assist brand palette */
+    --color-ira-navy: #0b2a5c;
+    --color-ira-navy-dark: #081c3f;
+    --color-ira-navy-light: #12356f;
+    --color-ira-blue: #2f5fe0;
+    --color-ira-blue-dark: #2249b8;
+    --color-ira-blue-light: #eaf1fe;
+    --color-ira-bg: #f5f7fb;
+    --color-ira-border: #e5e8f0;
+    --color-ira-ink: #1e293b;
+    --color-ira-muted: #64748b;
+}
+
+@layer components {
+    /* ---------- Layout shells ---------- */
+    .ira-shell {
+        @apply flex min-h-screen flex-col bg-ira-bg text-ira-ink;
+    }
+    .ira-topbar {
+        @apply sticky top-0 z-30 flex items-center justify-between border-b border-ira-border bg-white px-6 py-3;
+    }
+    .ira-sidebar {
+        @apply flex w-64 shrink-0 flex-col bg-ira-navy text-white;
+    }
+    .ira-logo {
+        @apply flex items-center gap-2 font-bold text-ira-navy;
+    }
+    .ira-logo-mark {
+        @apply flex h-8 w-8 items-center justify-center rounded-lg bg-ira-blue text-white;
+    }
+
+    /* ---------- Sidebar nav ---------- */
+    .ira-nav-section {
+        @apply px-4 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-white/40;
+    }
+    .ira-nav-link {
+        @apply flex items-center gap-3 rounded-lg mx-3 px-3 py-2.5 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white;
+    }
+    .ira-nav-link.is-active {
+        @apply bg-ira-blue text-white shadow-sm;
+    }
+    .ira-nav-badge {
+        @apply ml-auto rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase;
+    }
+
+    /* ---------- Buttons ---------- */
+    .ira-btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ira-blue px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-ira-blue-dark;
+    }
+    .ira-btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg border border-ira-navy px-5 py-2.5 text-sm font-semibold text-ira-navy transition-colors hover:bg-ira-navy hover:text-white;
+    }
+    .ira-btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-ira-muted transition-colors hover:bg-gray-100 hover:text-ira-ink;
+    }
+    .ira-btn-icon {
+        @apply flex h-9 w-9 items-center justify-center rounded-lg border border-ira-border bg-white text-ira-muted transition-colors hover:bg-gray-50;
+    }
+
+    /* ---------- Cards & surfaces ---------- */
+    .ira-card {
+        @apply rounded-xl border border-ira-border bg-white shadow-sm;
+    }
+    .ira-panel-title {
+        @apply text-sm font-semibold text-ira-ink;
+    }
+    .ira-panel-subtitle {
+        @apply text-xs text-ira-muted;
+    }
+
+    /* ---------- Badges ---------- */
+    .ira-badge {
+        @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold;
+    }
+    .ira-badge-blue {
+        @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-ira-blue-light text-ira-blue-dark;
+    }
+    .ira-badge-amber {
+        @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-amber-50 text-amber-700;
+    }
+    .ira-badge-slate {
+        @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-slate-100 text-slate-600;
+    }
+
+    /* ---------- Form inputs ---------- */
+    .ira-input {
+        @apply w-full rounded-lg border border-ira-border bg-white px-3.5 py-2.5 text-sm text-ira-ink placeholder:text-ira-muted focus:border-ira-blue focus:outline-none focus:ring-2 focus:ring-ira-blue/20;
+    }
+    .ira-label {
+        @apply mb-1.5 block text-xs font-semibold text-ira-muted;
+    }
+    .ira-search-input {
+        @apply w-full rounded-lg border border-ira-border bg-white py-2.5 pl-10 pr-3.5 text-sm text-ira-ink placeholder:text-ira-muted focus:border-ira-blue focus:outline-none focus:ring-2 focus:ring-ira-blue/20;
+    }
+
+    /* ---------- Misc ---------- */
+    .ira-divider {
+        @apply border-t border-ira-border;
+    }
+    .ira-avatar {
+        @apply flex h-9 w-9 items-center justify-center rounded-full bg-ira-blue text-sm font-semibold text-white;
+    }
+    .ira-quick-tile {
+        @apply flex flex-col items-start gap-2 rounded-xl border border-ira-border bg-white p-4 transition-shadow hover:shadow-md;
+    }
+    .ira-quick-tile-icon {
+        @apply flex h-9 w-9 items-center justify-center rounded-lg bg-ira-blue-light text-ira-blue;
+    }
+}
